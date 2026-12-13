@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-13T17:08:00.827Z",
+  "updatedAt": "2026-12-13T17:09:12.827Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -541,14 +541,6 @@
           "ts": 1797178488866
         }
       ]
-    },
-    {
-      "id": "mxm1ravne440t",
-      "date": "2026-12-19",
-      "opponent": "3B LPYB Preece",
-      "location": "Lakeridge Middle School",
-      "oppRoster": [],
-      "events": []
     }
   ]
 }
