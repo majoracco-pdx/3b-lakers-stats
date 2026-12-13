@@ -1,0 +1,640 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3B Lakers Admin</title>
+<style>
+  /* =========================================================
+     THEME / BASE
+     ========================================================= */
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #273449;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --home: #a855f7;      /* Lakers purple */
+    --gold: #fbbf24;      /* Lakers gold */
+    --opp: #38bdf8;
+    --good: #22c55e;
+    --warn: #eab308;
+    --bad: #ef4444;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    border-radius: 6px;
+    padding: 6px 10px;
+    transition: transform .05s, background .15s;
+  }
+  button:hover { background: #33415a; }
+  button:active { transform: scale(.95); }
+  button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+  button.primary { background: var(--home); border-color: var(--home); color: #fff; font-weight: 600; }
+  button.danger { border-color: var(--bad); color: var(--bad); background: transparent; }
+  button.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
+  input, select {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 8px;
+  }
+
+  /* =========================================================
+     LAYOUT
+     ========================================================= */
+  header {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    padding: 12px 16px; background: var(--panel); border-bottom: 3px solid var(--gold);
+    position: sticky; top: 0; z-index: 10;
+  }
+  header h1 { font-size: 18px; margin: 0 12px 0 0; }
+  header h1 span { color: var(--gold); }
+  header .spacer { flex: 1; }
+  main { padding: 16px; display: grid; gap: 16px; max-width: 1400px; margin: 0 auto; }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px;
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .teams { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+  @media (max-width: 1100px) { .teams { grid-template-columns: 1fr; } }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 13px; padding: 14px 4px; text-align: center; }
+
+  /* =========================================================
+     SCOREBOARD
+     ========================================================= */
+  .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+  .team-score { text-align: center; }
+  .team-score .name { font-size: 18px; font-weight: 600; }
+  .team-score .pts { font-size: 56px; font-weight: 800; line-height: 1; }
+  .team-score.home .pts { color: var(--gold); }
+  .team-score.opp .pts { color: var(--opp); }
+  .team-score .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .quarter-picker { text-align: center; }
+  .quarter-picker .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .quarter-picker button { min-width: 44px; }
+  .bonus { color: var(--warn); font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 6px 8px; text-align: center; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.left, th.left { text-align: left; }
+  td.na { color: var(--muted); }
+  .qtable { margin-top: 14px; }
+  .qtable td.cur, .qtable th.cur { background: rgba(251,191,36,.12); }
+
+  /* =========================================================
+     PLAYER TABLES
+     ========================================================= */
+  .home h2 .dot { background: var(--home); }
+  .opp h2 .dot { background: var(--opp); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .stat { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 28px; }
+  .actions { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
+  .actions button { padding: 5px 8px; min-width: 36px; font-weight: 600; }
+  .btn-pts  { border-color: var(--good); color: var(--good); }
+  .btn-reb  { border-color: var(--opp); color: var(--opp); }
+  .btn-stl  { border-color: var(--home); color: #c084fc; }
+  .btn-foul { border-color: var(--warn); color: var(--warn); }
+  .btn-undo { border-color: var(--muted); color: var(--muted); }
+  .btn-undo:not(:disabled):hover { border-color: var(--bad); color: var(--bad); }
+  tr.foul-trouble td.left { color: var(--warn); }
+  tr.fouled-out td.left { color: var(--bad); text-decoration: line-through; }
+  tr.legacy td.left { color: var(--muted); font-style: italic; }
+  tr.totals td { font-weight: 700; border-top: 2px solid var(--border); }
+  .add-opp { display: flex; gap: 6px; margin-top: 10px; }
+  .add-opp input { flex: 1; }
+  .remove-x { background: transparent; border: none; color: var(--muted); padding: 0 4px; }
+  .remove-x:hover { color: var(--bad); background: transparent; }
+
+  /* =========================================================
+     EVENT LOG
+     ========================================================= */
+  .log { max-height: 260px; overflow: auto; font-size: 13px; }
+  .log-row { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--border); align-items: center; }
+  .log-row .q { color: var(--muted); width: 28px; }
+  .log-row .who { flex: 1; }
+  .log-row .home-tag { color: var(--gold); }
+  .log-row .opp-tag { color: var(--opp); }
+
+  /* =========================================================
+     MODAL / TOAST
+     ========================================================= */
+  dialog {
+    background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; width: 360px;
+  }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  dialog input { width: 100%; }
+  dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--panel-2); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 20px; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏀 3B Lakers <span>Admin</span></h1>
+  <select id="gameSelect" title="Select game"></select>
+  <button class="primary" id="btnAddGame">+ Add Game</button>
+  <button id="btnEditGame">Edit Game</button>
+  <div class="spacer"></div>
+  <button id="btnUndo" title="Undo last action in game (Ctrl+Z)">↶ Undo Last</button>
+  <button id="btnExport">Export JSON</button>
+  <button id="btnExportCsv">Export CSV</button>
+  <button id="btnImport">Import</button>
+  <input type="file" id="fileImport" accept=".json" hidden="">
+  <button class="danger" id="btnDeleteGame">Delete Game</button>
+</header>
+
+<main id="app"></main>
+
+<!-- Add/Edit Game Modal -->
+<dialog id="gameDialog">
+  <form method="dialog" id="gameForm">
+    <h3 id="gameDialogTitle" style="margin:0">Add Game</h3>
+    <label for="fDate">Date</label>
+    <input type="date" id="fDate" required="">
+    <label for="fOpp">Opponent</label>
+    <input type="text" id="fOpp" placeholder="e.g. Eagles" required="">
+    <label for="fLoc">Location (optional)</label>
+    <input type="text" id="fLoc" placeholder="Home / Away / Gym name">
+    <div class="row">
+      <button type="button" id="btnCancelGame">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONFIG — edit these to customize
+   ========================================================= */
+const CONFIG = {
+  teamName: "3B Lakers",
+  roster: [
+    "Andy Haynes", "Blake Crosby", "Brody Shroyer", "Calvin Hoarfrost", "Calvin Ing",
+    "Harrison Deeder", "Leo Jamerson", "Max Tanen", "Max Winn", "Riku Nakamura"
+  ],
+  quarters: 4,
+  foulOutLimit: 5,        // personal fouls to foul out
+  foulWarning: 4,         // highlight player in foul trouble
+  teamBonusFouls: 5,      // team fouls per quarter for bonus
+  storageKey: "bballStatsAdmin_v1",
+
+  // Which stat buttons each side's PLAYERS get (order = button order).
+  trackedStats: {
+    home: ["pts1", "pts2", "pts3", "reb", "stl", "foul"],
+    opp:  ["pts1", "pts2", "pts3", "foul"]
+  }
+};
+
+/* Legacy team-level row name from earlier versions (read-only now) */
+const LEGACY_TEAM_ROW = "Team";
+
+/* Button definitions: key -> { type, value, label, css } */
+const STAT_BUTTONS = {
+  pts1: { type: "pts",  value: 1, label: "+1",   css: "btn-pts"  },
+  pts2: { type: "pts",  value: 2, label: "+2",   css: "btn-pts"  },
+  pts3: { type: "pts",  value: 3, label: "+3",   css: "btn-pts"  },
+  reb:  { type: "reb",  value: 1, label: "REB",  css: "btn-reb"  },
+  stl:  { type: "stl",  value: 1, label: "STL",  css: "btn-stl"  },
+  foul: { type: "foul", value: 1, label: "FOUL", css: "btn-foul" }
+};
+const tracks = (team, type) => CONFIG.trackedStats[team].some(k => STAT_BUTTONS[k].type === type);
+
+/* =========================================================
+   STATE
+   All stats are derived from per-player events.
+   Event: { id, team: 'home'|'opp', player, type: 'pts'|'reb'|'stl'|'foul', value, q, ts }
+   ========================================================= */
+let state = migrate(load()) || { games: [], currentGameId: null, quarter: 1 };
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(CONFIG.storageKey)); }
+  catch { return null; }
+}
+/* Remove the old team-level "Team" row unless it holds stats; drop old view setting */
+function migrate(s) {
+  if (!s || !Array.isArray(s.games)) return s;
+  delete s.view;
+  for (const g of s.games) {
+    g.oppRoster = g.oppRoster || [];
+    const hasEvents = g.events.some(e => e.team === "opp" && e.player === LEGACY_TEAM_ROW);
+    if (!hasEvents) g.oppRoster = g.oppRoster.filter(n => n !== LEGACY_TEAM_ROW);
+  }
+  return s;
+}
+function save() { localStorage.setItem(CONFIG.storageKey, JSON.stringify(state)); }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const currentGame = () => state.games.find(g => g.id === state.currentGameId) || null;
+const isLegacy = (team, p) => team === "opp" && p === LEGACY_TEAM_ROW;
+
+/* =========================================================
+   GAME MANAGEMENT
+   ========================================================= */
+function addGame({ date, opponent, location }) {
+  const game = {
+    id: uid(), date, opponent, location: location || "",
+    oppRoster: [],          // opponent players are added individually
+    events: []
+  };
+  state.games.push(game);
+  state.games.sort((a, b) => a.date.localeCompare(b.date));
+  state.currentGameId = game.id;
+  state.quarter = 1;
+  save(); render();
+  toast(`Game vs ${opponent} added — add opponent players to start`);
+}
+function updateGame(id, data) {
+  const g = state.games.find(g => g.id === id);
+  if (!g) return;
+  Object.assign(g, data);
+  state.games.sort((a, b) => a.date.localeCompare(b.date));
+  save(); render();
+}
+function deleteGame() {
+  const g = currentGame();
+  if (!g || !confirm(`Delete game vs ${g.opponent} on ${g.date}? This cannot be undone.`)) return;
+  state.games = state.games.filter(x => x.id !== g.id);
+  state.currentGameId = state.games.length ? state.games[state.games.length - 1].id : null;
+  save(); render();
+}
+function nextWeekDate() {
+  const last = state.games[state.games.length - 1];
+  const d = last ? new Date(last.date + "T12:00:00") : new Date();
+  if (last) d.setDate(d.getDate() + 7);
+  return d.toISOString().slice(0, 10);
+}
+
+/* =========================================================
+   STAT EVENTS
+   ========================================================= */
+function logEvent(team, player, type, value = 1) {
+  const g = currentGame(); if (!g) return;
+  if (isLegacy(team, player)) return;              // team-level logging disabled
+  g.events.push({ id: uid(), team, player, type, value, q: state.quarter, ts: Date.now() });
+  save(); render();
+}
+function undo() {
+  const g = currentGame();
+  if (!g || !g.events.length) return toast("Nothing to undo");
+  const e = g.events.pop();
+  save(); render();
+  toast(`Undid: ${describe(e)}`);
+}
+function undoPlayer(team, player) {
+  const g = currentGame(); if (!g) return;
+  for (let i = g.events.length - 1; i >= 0; i--) {
+    const e = g.events[i];
+    if (e.team === team && e.player === player) {
+      g.events.splice(i, 1);
+      if (isLegacy(team, player) && !playerStats(g, team, player).count)
+        g.oppRoster = g.oppRoster.filter(n => n !== LEGACY_TEAM_ROW);
+      save(); render();
+      return toast(`Undid: ${describe(e)}`);
+    }
+  }
+  toast(`No actions to undo for ${player}`);
+}
+function deleteEvent(id) {
+  const g = currentGame(); if (!g) return;
+  g.events = g.events.filter(e => e.id !== id);
+  save(); render();
+}
+/* Accepts one name or a comma-separated list, e.g. "#4, #11, #23" */
+function addOppPlayers(input) {
+  const g = currentGame(); if (!g) return;
+  const names = input.split(",").map(s => s.trim()).filter(Boolean);
+  const added = [], dupes = [];
+  for (const n of names) {
+    if (n === LEGACY_TEAM_ROW || g.oppRoster.includes(n)) dupes.push(n);
+    else { g.oppRoster.push(n); added.push(n); }
+  }
+  save(); render();
+  if (added.length) toast(`Added ${added.join(", ")}`);
+  else if (dupes.length) toast("Already on roster");
+  $("#oppName")?.focus();
+}
+function removeOppPlayer(name) {
+  const g = currentGame();
+  if (g.events.some(e => e.team === "opp" && e.player === name))
+    return toast("Player has stats — undo/delete their entries first");
+  g.oppRoster = g.oppRoster.filter(n => n !== name);
+  save(); render();
+}
+
+/* =========================================================
+   DERIVED STATS
+   ========================================================= */
+function sum(events, filter) {
+  const res = { pts: 0, reb: 0, stl: 0, foul: 0, p1: 0, p2: 0, p3: 0, count: 0 };
+  for (const e of events) {
+    if (!filter(e)) continue;
+    res[e.type] = (res[e.type] || 0) + e.value;
+    if (e.type === "pts") res["p" + e.value]++;
+    res.count++;
+  }
+  return res;
+}
+function playerStats(g, team, player, q = null) {
+  return sum(g.events, e => e.team === team && e.player === player && (q === null || e.q === q));
+}
+function teamStats(g, team, q = null) {
+  return sum(g.events, e => e.team === team && (q === null || e.q === q));
+}
+function describe(e) {
+  const labels = { reb: "Rebound", stl: "Steal", foul: "Foul" };
+  const label = e.type === "pts" ? `+${e.value} PT${e.value > 1 ? "S" : ""}` : labels[e.type] || e.type;
+  return `${e.player} — ${label}`;
+}
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const statOrDash = (team, type, val) => tracks(team, type) ? val : "—";
+
+function render() {
+  renderGameSelect();
+  const g = currentGame();
+  const app = $("#app");
+  if (!g) {
+    app.innerHTML = `<div class="panel empty">
+      <h2 style="justify-content:center">No games yet</h2>
+      <p>Click <b>+ Add Game</b> to set up this week's matchup.</p></div>`;
+    return;
+  }
+  app.innerHTML = renderScoreboard(g) +
+    `<div class="teams">${renderTeam(g, "home")}${renderTeam(g, "opp")}</div>` +
+    renderLog(g);
+}
+
+function renderGameSelect() {
+  const sel = $("#gameSelect");
+  sel.innerHTML = state.games.length
+    ? state.games.map(g => `<option value="${g.id}" ${g.id === state.currentGameId ? "selected" : ""}>
+        ${esc(g.date)} — vs ${esc(g.opponent)}</option>`).join("")
+    : `<option>No games</option>`;
+  sel.disabled = !state.games.length;
+}
+
+function renderScoreboard(g) {
+  const h = teamStats(g, "home"), o = teamStats(g, "opp");
+  const q = state.quarter;
+  const hq = teamStats(g, "home", q), oq = teamStats(g, "opp", q);
+  const bonus = f => f >= CONFIG.teamBonusFouls ? ` <span class="bonus">BONUS</span>` : "";
+  const qs = [...Array(CONFIG.quarters)].map((_, i) => i + 1);
+
+  const subLine = (team, s, sq) => {
+    const parts = [];
+    if (tracks(team, "reb")) parts.push(`REB ${s.reb}`);
+    if (tracks(team, "stl")) parts.push(`STL ${s.stl}`);
+    parts.push(`Fouls ${s.foul}`);
+    parts.push(`Q${q} team fouls: ${sq.foul}`);
+    return parts.join(" · ");
+  };
+
+  return `<div class="panel">
+    <div class="scoreboard">
+      <div class="team-score home">
+        <div class="name">${esc(CONFIG.teamName)}</div>
+        <div class="pts">${h.pts}</div>
+        <div class="sub">${subLine("home", h, hq)}${bonus(oq.foul)}</div>
+      </div>
+      <div class="quarter-picker">
+        <div class="label">QUARTER</div>
+        ${qs.map(n => `<button data-q="${n}" class="${n === q ? "active" : ""}">Q${n}</button>`).join(" ")}
+        <div class="label" style="margin-top:8px">${esc(g.date)}${g.location ? " · " + esc(g.location) : ""}</div>
+      </div>
+      <div class="team-score opp">
+        <div class="name">${esc(g.opponent)}</div>
+        <div class="pts">${o.pts}</div>
+        <div class="sub">${subLine("opp", o, oq)}${bonus(hq.foul)}</div>
+      </div>
+    </div>
+    <table class="qtable">
+      <thead><tr><th class="left">Team</th>
+        ${qs.map(n => `<th class="${n === q ? "cur" : ""}">Q${n}</th>`).join("")}
+        <th>PTS</th><th>REB</th><th>STL</th><th>FOULS</th></tr></thead>
+      <tbody>
+        ${["home", "opp"].map(t => {
+          const tot = teamStats(g, t);
+          return `<tr><td class="left">${esc(t === "home" ? CONFIG.teamName : g.opponent)}</td>
+            ${qs.map(n => `<td class="${n === q ? "cur" : ""}">${teamStats(g, t, n).pts}</td>`).join("")}
+            <td class="stat">${tot.pts}</td>
+            <td class="${tracks(t, "reb") ? "" : "na"}">${statOrDash(t, "reb", tot.reb)}</td>
+            <td class="${tracks(t, "stl") ? "" : "na"}">${statOrDash(t, "stl", tot.stl)}</td>
+            <td>${tot.foul}</td></tr>`;
+        }).join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function renderTeam(g, team) {
+  const players = team === "home" ? CONFIG.roster : g.oppRoster;
+  const title = team === "home" ? CONFIG.teamName : g.opponent;
+  const tot = teamStats(g, team);
+  const showReb = tracks(team, "reb"), showStl = tracks(team, "stl");
+  const colCount = 4 + showReb + showStl;
+
+  const buttons = CONFIG.trackedStats[team].map(k => {
+    const b = STAT_BUTTONS[k];
+    return `<button class="${b.css}" data-type="${b.type}" data-val="${b.value}">${b.label}</button>`;
+  }).join("");
+
+  const rows = players.map(p => {
+    const s = playerStats(g, team, p);
+    const legacy = isLegacy(team, p);
+    const cls = legacy ? "legacy" :
+      s.foul >= CONFIG.foulOutLimit ? "fouled-out" : s.foul >= CONFIG.foulWarning ? "foul-trouble" : "";
+    const removable = team === "opp" && !legacy
+      ? `<button class="remove-x" data-remove-opp="${esc(p)}" title="Remove">✕</button>` : "";
+    return `<tr class="${cls}">
+      <td class="left">${esc(p)}${legacy ? " (legacy)" : ""} ${removable}</td>
+      <td class="stat">${s.pts}</td>
+      <td title="1PT / 2PT / 3PT made">${s.p1}/${s.p2}/${s.p3}</td>
+      ${showReb ? `<td class="stat">${s.reb}</td>` : ""}
+      ${showStl ? `<td class="stat">${s.stl}</td>` : ""}
+      <td class="stat">${s.foul}</td>
+      <td><div class="actions" data-team="${team}" data-player="${esc(p)}">
+        ${legacy ? "" : buttons}
+        <button class="btn-undo" data-undo-player ${s.count ? "" : "disabled"}
+          title="Undo ${esc(p)}'s last action">↶</button>
+      </div></td>
+    </tr>`;
+  }).join("");
+
+  const emptyRow = !players.length
+    ? `<tr><td colspan="${colCount + 1}" class="hint">No opponent players yet — add jersey numbers or names below to start logging.</td></tr>`
+    : "";
+
+  const addOpp = team === "opp" ? `<form class="add-opp" id="addOppForm">
+      <input id="oppName" placeholder="Add players: #4, #11, #23 ..." autocomplete="off">
+      <button type="submit">Add</button></form>` : "";
+
+  return `<div class="panel ${team}">
+    <h2><span class="dot"></span>${esc(title)}</h2>
+    <table>
+      <thead><tr><th class="left">Player</th><th>PTS</th><th>1/2/3</th>
+        ${showReb ? "<th>REB</th>" : ""}${showStl ? "<th>STL</th>" : ""}<th>PF</th><th></th></tr></thead>
+      <tbody>${rows}${emptyRow}
+        <tr class="totals"><td class="left">Totals</td><td>${tot.pts}</td>
+          <td>${tot.p1}/${tot.p2}/${tot.p3}</td>
+          ${showReb ? `<td>${tot.reb}</td>` : ""}${showStl ? `<td>${tot.stl}</td>` : ""}
+          <td>${tot.foul}</td><td></td></tr>
+      </tbody>
+    </table>
+    ${addOpp}
+  </div>`;
+}
+
+function renderLog(g) {
+  const items = [...g.events].reverse().map(e => `<div class="log-row">
+      <span class="q">Q${e.q}</span>
+      <span class="who"><span class="${e.team}-tag">${e.team === "home" ? "●" : "○"}</span> ${esc(describe(e))}</span>
+      <span style="color:var(--muted)">${new Date(e.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+      <button class="remove-x" data-del-event="${e.id}" title="Delete entry">✕</button>
+    </div>`).join("");
+  return `<div class="panel"><h2>Play Log <span style="color:var(--muted);font-weight:400">(${g.events.length})</span></h2>
+    <div class="log">${items || `<div style="color:var(--muted)">No events yet.</div>`}</div></div>`;
+}
+
+/* =========================================================
+   EVENT HANDLING (delegated)
+   ========================================================= */
+$("#app").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn || btn.disabled) return;
+  if (btn.dataset.q) { state.quarter = +btn.dataset.q; save(); render(); return; }
+  if (btn.dataset.delEvent) { deleteEvent(btn.dataset.delEvent); return; }
+  if (btn.dataset.removeOpp) { removeOppPlayer(btn.dataset.removeOpp); return; }
+
+  const actions = btn.closest(".actions");
+  if (!actions) return;
+  const { team, player } = actions.dataset;
+
+  if (btn.hasAttribute("data-undo-player")) { undoPlayer(team, player); return; }
+
+  if (btn.dataset.type) {
+    logEvent(team, player, btn.dataset.type, +btn.dataset.val);
+    const g = currentGame();
+    if (btn.dataset.type === "foul" && playerStats(g, team, player).foul === CONFIG.foulOutLimit)
+      toast(`⚠ ${player} has fouled out`);
+  }
+});
+$("#app").addEventListener("submit", e => {
+  if (e.target.id === "addOppForm") {
+    e.preventDefault();
+    addOppPlayers($("#oppName").value);
+  }
+});
+
+$("#gameSelect").addEventListener("change", e => {
+  state.currentGameId = e.target.value; state.quarter = 1; save(); render();
+});
+
+/* Add / Edit Game dialog */
+let editingId = null;
+function openGameDialog(game = null) {
+  editingId = game ? game.id : null;
+  $("#gameDialogTitle").textContent = game ? "Edit Game" : "Add Game";
+  $("#fDate").value = game ? game.date : nextWeekDate();
+  $("#fOpp").value = game ? game.opponent : "";
+  $("#fLoc").value = game ? game.location : "";
+  $("#gameDialog").showModal();
+}
+$("#btnAddGame").onclick = () => openGameDialog();
+$("#btnEditGame").onclick = () => { const g = currentGame(); g ? openGameDialog(g) : toast("No game selected"); };
+$("#btnCancelGame").onclick = () => $("#gameDialog").close();
+$("#gameForm").addEventListener("submit", () => {
+  const data = { date: $("#fDate").value, opponent: $("#fOpp").value.trim(), location: $("#fLoc").value.trim() };
+  if (!data.date || !data.opponent) return;
+  editingId ? updateGame(editingId, data) : addGame(data);
+});
+
+$("#btnUndo").onclick = undo;
+$("#btnDeleteGame").onclick = deleteGame;
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === "z" && !e.target.matches("input")) { e.preventDefault(); undo(); }
+});
+
+/* =========================================================
+   IMPORT / EXPORT
+   ========================================================= */
+function download(filename, content, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = filename; a.click();
+  URL.revokeObjectURL(a.href);
+}
+$("#btnExport").onclick = () => download(`3b-lakers-stats-${new Date().toISOString().slice(0,10)}.json`,
+  JSON.stringify(state, null, 2), "application/json");
+
+$("#btnExportCsv").onclick = () => {
+  const g = currentGame(); if (!g) return toast("No game selected");
+  const qCols = Array.from({ length: CONFIG.quarters }, (_, i) => `Q${i+1} PTS`);
+  const rows = [["Team", "Player", ...qCols, "PTS", "1PT", "2PT", "3PT", "REB", "STL", "FOULS"]];
+  const add = (team, label, players) => players.forEach(p => {
+    const s = playerStats(g, team, p);
+    rows.push([label, p,
+      ...Array.from({ length: CONFIG.quarters }, (_, i) => playerStats(g, team, p, i + 1).pts),
+      s.pts, s.p1, s.p2, s.p3,
+      tracks(team, "reb") ? s.reb : "", tracks(team, "stl") ? s.stl : "", s.foul]);
+  });
+  add("home", CONFIG.teamName, CONFIG.roster);
+  add("opp", g.opponent, g.oppRoster);
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  download(`3b-lakers-${g.date}-vs-${g.opponent.replace(/\W+/g, "_")}.csv`, csv, "text/csv");
+};
+
+$("#btnImport").onclick = () => $("#fileImport").click();
+$("#fileImport").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!Array.isArray(data.games)) throw new Error("Invalid file");
+    if (!confirm("Replace all current data with the imported file?")) return;
+    state = migrate(data); save(); render(); toast("Data imported");
+  } catch (err) { alert("Import failed: " + err.message); }
+  e.target.value = "";
+});
+
+/* =========================================================
+   UTIL
+   ========================================================= */
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+render();
+</script>
+
+</body></html>
