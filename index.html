@@ -115,6 +115,12 @@
     .qbtns button { min-width: 0; width: 38px; padding: 5px 0; font-size: 13px; }
   }
 
+  /* Desktop only: center everything above the per-quarter table */
+  @media (min-width: 701px) {
+    .team-score { text-align: center; }
+    .mid, .meta { align-items: center; text-align: center; }
+    .qbtns { justify-content: center; }
+  }
   /* =========================================================
      TABLES + VISIBLE HORIZONTAL SCROLLING
      ========================================================= */
@@ -549,7 +555,7 @@ function renderScoreboard(g, ro) {
   const q = state.quarter;
   const hq = teamStats(g, "home", q);
   const oq = teamStats(g, "opp", q);
-  const bonus = f => !ro && f >= CONFIG.teamBonusFouls ? ` <span class="bonus">BONUS</span>` : "";
+  /* const bonus = f => !ro && f >= CONFIG.teamBonusFouls ? ` <span class="bonus">BONUS</span>` : ""; */
   const qs = Array.from({ length: CONFIG.quarters }, (_, i) => i + 1);
   const cur = n => !ro && n === q ? "cur" : "";
 
@@ -558,7 +564,6 @@ function renderScoreboard(g, ro) {
     if (tracks(team, "reb")) parts.push(`REB ${s.reb}`);
     if (tracks(team, "stl")) parts.push(`STL ${s.stl}`);
     parts.push(`Fouls ${s.foul}`);
-    if (!ro) parts.push(`Q${q} team fouls: ${sq.foul}`);
     return parts.join(" · ");
   };
 
