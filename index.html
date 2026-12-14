@@ -14,6 +14,7 @@
     --opp: #38bdf8; --good: #22c55e; --warn: #eab308; --bad: #ef4444; --radius: 10px;
   }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
          background: var(--bg); color: var(--text); font-size: 15px; }
   button, input, select { font: inherit; color: inherit; }
@@ -28,7 +29,6 @@
   button.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
   input, select { background: var(--panel-2); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
 
-  /* Mode visibility */
   body[data-mode="view"] .admin-only { display: none !important; }
   body[data-mode="admin"] .view-only { display: none !important; }
 
@@ -40,90 +40,113 @@
   header h1 { font-size: 18px; margin: 0 12px 0 0; }
   header h1 span { color: var(--gold); }
   header .spacer { flex: 1; }
+  #gameSelect { max-width: 100%; }
   .muted { color: var(--muted); font-size: 13px; }
   #syncStatus { font-size: 13px; color: var(--muted); }
   a.btn.subtle { font-size: 13px; color: var(--muted); padding: 4px 8px; }
-  main { padding: 16px; display: grid; gap: 16px; max-width: 1400px; margin: 0 auto; }
-.panel {
-    border: 1px solid var(--border); border-radius: var(--radius); padding: 14px;
-    overflow-x: auto;
-    /* Scroll shadows: a dark edge appears on whichever side has more content */
-    background:
-      linear-gradient(to right, var(--panel) 30%, rgba(30,41,59,0)) left center / 40px 100% no-repeat local,
-      linear-gradient(to left,  var(--panel) 30%, rgba(30,41,59,0)) right center / 40px 100% no-repeat local,
-      radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.55), transparent) left center / 14px 100% no-repeat scroll,
-      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.55), transparent) right center / 14px 100% no-repeat scroll,
-      var(--panel);
-    /* Thick gold scrollbar (Firefox) */
-    scrollbar-width: auto;
-    scrollbar-color: var(--gold) var(--panel-2);
-  }
-  /* Thick gold scrollbar (Chrome, Edge, Safari desktop, Android) */
-  .panel::-webkit-scrollbar { height: 12px; }
-  .panel::-webkit-scrollbar-track { background: var(--panel-2); border-radius: 6px; }
-  .panel::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 6px; border: 2px solid var(--panel-2); }
-  .panel::-webkit-scrollbar-thumb:hover { background: #fcd34d; }
 
-  /* Keep tables readable: scroll sideways instead of squashing columns */
-  .qtable { min-width: 420px; }
-  body[data-mode="admin"] .teams table { min-width: 600px; }
-  body[data-mode="view"] .teams table { min-width: 360px; }
-  .actions { flex-wrap: nowrap; }
-  .panel h2 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
-  .teams { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
-  body[data-mode="view"] .teams { grid-template-columns: 1fr 1fr; }
-  @media (max-width: 1100px) { .teams, body[data-mode="view"] .teams { grid-template-columns: 1fr; } }
+  main { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
+         width: 100%; max-width: 1400px; margin: 0 auto; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+           padding: 14px; min-width: 0; }
+  .panel h2 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; text-align: left; }
+  .teams { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+  body[data-mode="view"] .teams { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  @media (max-width: 1100px) {
+    .teams, body[data-mode="view"] .teams { grid-template-columns: minmax(0, 1fr); }
+  }
   .empty { text-align: center; padding: 60px 20px; color: var(--muted); }
-  .hint { color: var(--muted); font-size: 13px; padding: 14px 4px; text-align: center; }
+  .hint { color: var(--muted); font-size: 13px; padding: 14px 4px; text-align: left !important; }
 
   /* =========================================================
      SCOREBOARD
+     Desktop: [ home ] [ quarter / date ] [ opponent ]
+     Mobile:  [ home ] [ opponent ]
+              [ date / location ....... Q1 Q2 Q3 Q4 ]
      ========================================================= */
-  /* Equal side columns, so both scores sit at the same height and distance from center */
   .scoreboard {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "home mid opp";
+    gap: 24px;
     align-items: start;
-    gap: 16px;
+    width: 100%;
   }
-  .team-score { text-align: center; min-width: 0; }
-  /* Fixed-height, single-line names: a long opponent name can't push its score down */
+  .team-score { min-width: 0; text-align: left; }
+  .team-score.home { grid-area: home; }
+  .team-score.opp  { grid-area: opp; }
   .team-score .name {
     font-size: 18px; font-weight: 600; line-height: 1.3; height: 1.3em;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .team-score .pts {
-    font-size: 56px; font-weight: 800; line-height: 1;
-    margin-top: 6px; font-variant-numeric: tabular-nums;
-  }
+  .team-score .pts { font-size: 56px; font-weight: 800; line-height: 1; margin-top: 6px;
+                     font-variant-numeric: tabular-nums; }
   .team-score.home .pts { color: var(--gold); }
-  .team-score.opp .pts { color: var(--opp); }
-  .team-score .sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
-
-  .quarter-picker { text-align: center; align-self: center; }
-  .quarter-picker .label { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
-  .quarter-picker button { min-width: 44px; }
+  .team-score.opp .pts  { color: var(--opp); }
+  .team-score .sub { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.4; }
   .bonus { color: var(--warn); font-weight: 700; }
 
-  /* ---------- Mobile ---------- */
-  @media (max-width: 700px) {
-    .scoreboard { gap: 8px; }
-    .team-score .name { font-size: 14px; }
-    .team-score .sub { font-size: 11px; line-height: 1.35; }
+  .mid { grid-area: mid; display: flex; flex-direction: column; align-items: flex-start;
+         gap: 8px; text-align: left; min-width: 0; }
+  .mid .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .qbtns { display: flex; gap: 6px; }
+  .qbtns button { min-width: 44px; }
+  .meta { display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+          color: var(--muted); font-size: 13px; text-align: left; min-width: 0; }
+  .meta-date { color: var(--text); font-weight: 600; }
+  .meta-loc { overflow-wrap: anywhere; }
 
-    /* Compact quarter picker: 2×2 button grid, no "QUARTER" label */
-    .quarter-picker {
-      display: grid;
-      grid-template-columns: repeat(2, 36px);
-      gap: 4px;
-      justify-content: center;
+  @media (max-width: 700px) {
+    main { padding: 10px; gap: 12px; }
+    .panel { padding: 12px; }
+    .scoreboard {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "home opp" "mid mid";
+      gap: 12px;
     }
-    .quarter-picker button { min-width: 0; width: 36px; padding: 4px 0; font-size: 13px; }
-    .quarter-picker .label { grid-column: 1 / -1; margin: 0; font-size: 10px; line-height: 1.3; }
-    .quarter-picker .label:first-child:not(:only-of-type) { display: none; }
-    body[data-mode="view"] .quarter-picker { display: block; max-width: 90px; }
-    body[data-mode="view"] .quarter-picker .label { display: block; }
+    .team-score .name { font-size: 14px; }
+    .team-score .pts { font-size: 40px; margin-top: 4px; }
+    .team-score .sub { font-size: 11px; }
+    .mid { flex-direction: row; align-items: center; justify-content: space-between;
+           gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .mid .label { display: none; }
+    .meta { order: -1; font-size: 12px; flex: 1; }
+    .qbtns { gap: 4px; flex-shrink: 0; }
+    .qbtns button { min-width: 0; width: 38px; padding: 5px 0; font-size: 13px; }
   }
+
+  /* =========================================================
+     TABLES + VISIBLE HORIZONTAL SCROLLING
+     ========================================================= */
+  .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background:
+      linear-gradient(to right, var(--panel) 30%, rgba(30,41,59,0)) left center / 40px 100% no-repeat local,
+      linear-gradient(to left,  var(--panel) 30%, rgba(30,41,59,0)) right center / 40px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0,0,0,.6), transparent) left center / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,.6), transparent) right center / 14px 100% no-repeat scroll,
+      var(--panel);
+    scrollbar-width: auto;
+    scrollbar-color: var(--gold) var(--panel-2);
+    padding-bottom: 4px;
+  }
+  .table-scroll::-webkit-scrollbar { height: 12px; }
+  .table-scroll::-webkit-scrollbar-track { background: var(--panel-2); border-radius: 6px; }
+  .table-scroll::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 6px; border: 2px solid var(--panel-2); }
+  .table-scroll::-webkit-scrollbar-thumb:hover { background: #fcd34d; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 6px 8px; text-align: center; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.left, th.left { text-align: left; }
+  td.na { color: var(--muted); }
+  .qwrap { margin-top: 14px; }
+  .qtable { min-width: 420px; }
+  .qtable td.cur, .qtable th.cur { background: rgba(251,191,36,.12); }
+  body[data-mode="admin"] .teams table { min-width: 600px; }
+  body[data-mode="view"]  .teams table { min-width: 340px; }
+
   /* =========================================================
      PLAYER TABLES
      ========================================================= */
@@ -131,7 +154,7 @@
   .opp h2 .dot { background: var(--opp); }
   .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .stat { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 28px; }
-  .actions { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
+  .actions { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: nowrap; }
   .actions button { padding: 5px 8px; min-width: 36px; font-weight: 600; }
   .btn-pts  { border-color: var(--good); color: var(--good); }
   .btn-reb  { border-color: var(--opp); color: var(--opp); }
@@ -144,7 +167,7 @@
   tr.legacy td.left { color: var(--muted); font-style: italic; }
   tr.totals td { font-weight: 700; border-top: 2px solid var(--border); }
   .add-opp { display: flex; gap: 6px; margin-top: 10px; }
-  .add-opp input { flex: 1; }
+  .add-opp input { flex: 1; min-width: 0; }
   .remove-x { background: transparent; border: none; color: var(--muted); padding: 0 4px; }
   .remove-x:hover { color: var(--bad); background: transparent; }
 
@@ -152,9 +175,9 @@
      PLAY LOG
      ========================================================= */
   .log { max-height: 260px; overflow: auto; font-size: 13px; }
-  .log-row { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--border); align-items: center; }
-  .log-row .q { color: var(--muted); width: 28px; }
-  .log-row .who { flex: 1; }
+  .log-row { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--border); align-items: center; text-align: left; }
+  .log-row .q { color: var(--muted); width: 28px; flex-shrink: 0; }
+  .log-row .who { flex: 1; min-width: 0; }
   .log-row .home-tag { color: var(--gold); }
   .log-row .opp-tag { color: var(--opp); }
 
@@ -165,14 +188,14 @@
            border-radius: var(--radius); padding: 20px; width: 380px; max-width: 95vw; }
   dialog::backdrop { background: rgba(0,0,0,.6); }
   dialog h3 { margin: 0; }
-  dialog label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  dialog label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; text-align: left; }
   dialog input { width: 100%; }
   dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
   dialog .row .left-btn { margin-right: auto; }
   dialog .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--panel-2);
            border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; opacity: 0;
-           transition: opacity .2s; pointer-events: none; z-index: 100; }
+           transition: opacity .2s; pointer-events: none; z-index: 100; max-width: 92vw; text-align: center; }
   .toast.show { opacity: 1; }
 </style>
 </head>
@@ -187,11 +210,9 @@
 
   <div class="spacer"></div>
 
-  <!-- Public viewer controls -->
   <span class="muted view-only" id="updated">Loading…</span>
   <a class="btn subtle view-only" href="#admin" title="Coach admin">Admin</a>
 
-  <!-- Admin controls -->
   <span class="admin-only" id="syncStatus">● Not connected</span>
   <span class="admin-only"><button id="btnConnect">🔑 GitHub</button></span>
   <span class="admin-only"><button class="primary" id="btnPublish">☁ Publish</button></span>
@@ -206,7 +227,6 @@
 
 <main id="app"><div class="panel empty">Loading…</div></main>
 
-<!-- Add / Edit Game -->
 <dialog id="gameDialog">
   <form method="dialog" id="gameForm">
     <h3 id="gameDialogTitle">Add Game</h3>
@@ -223,7 +243,6 @@
   </form>
 </dialog>
 
-<!-- GitHub Connection -->
 <dialog id="ghDialog">
   <form method="dialog" id="ghForm">
     <h3>GitHub Publishing</h3>
@@ -263,8 +282,8 @@ const CONFIG = {
   teamBonusFouls: 5,
   storageKey: "bballStatsAdmin_v1",
   dataPath: "data/stats.json",
-  autoPublishDelayMs: 20000,   // admin: publish 20s after last change (0 = manual only)
-  viewerRefreshMs: 60000,      // public: re-check for new data every 60s
+  autoPublishDelayMs: 20000,
+  viewerRefreshMs: 60000,
   trackedStats: {
     home: ["pts1", "pts2", "pts3", "reb", "stl", "foul"],
     opp:  ["pts1", "pts2", "pts3", "foul"]
@@ -296,7 +315,7 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2500);
 }
 
 function detectRepo() {
@@ -309,7 +328,7 @@ function detectRepo() {
 }
 
 /* =========================================================
-   MODE  (#admin = admin tool, anything else = public viewer)
+   MODE  (#admin = admin tool, otherwise public viewer)
    ========================================================= */
 let mode = "view";
 function applyMode() {
@@ -358,11 +377,10 @@ const isLegacy = (team, p) => team === "opp" && p === LEGACY_TEAM_ROW;
 /* =========================================================
    VIEWER STATE (published data)
    ========================================================= */
-let pub = null;          // published payload
-let viewId = null;       // selected game in viewer
-let viewerSource = "";   // "published" | "local" | ""
+let pub = null;
+let viewId = null;
+let viewerSource = "";
 
-/* Unified accessors for whichever mode is active */
 const activeGames = () => mode === "admin" ? state.games : ((pub && pub.games) || []);
 const activeId = () => mode === "admin" ? state.currentGameId : viewId;
 const currentGame = () => activeGames().find(g => g.id === activeId()) || null;
@@ -470,7 +488,7 @@ function removeOppPlayer(name) {
 }
 
 /* =========================================================
-   DERIVED STATS (shared)
+   DERIVED STATS
    ========================================================= */
 function sum(events, filter) {
   const res = { pts: 0, reb: 0, stl: 0, foul: 0, p1: 0, p2: 0, p3: 0, count: 0 };
@@ -493,7 +511,7 @@ function describe(e) {
 }
 
 /* =========================================================
-   RENDERING (shared; read-only in viewer mode)
+   RENDERING
    ========================================================= */
 const statOrDash = (team, type, val) => tracks(team, type) ? val : "—";
 
@@ -543,42 +561,52 @@ function renderScoreboard(g, ro) {
     if (!ro) parts.push(`Q${q} team fouls: ${sq.foul}`);
     return parts.join(" · ");
   };
-  const middle = ro
-    ? `<div class="label">${esc(g.date)}</div>${g.location ? `<div class="label">${esc(g.location)}</div>` : ""}`
-    : `<div class="label">QUARTER</div>
-       ${qs.map(n => `<button data-q="${n}" class="${n === q ? "active" : ""}">Q${n}</button>`).join(" ")}
-       <div class="label" style="margin-top:8px">${esc(g.date)}${g.location ? " · " + esc(g.location) : ""}</div>`;
+
+  /* Date always above location */
+  const meta = `<div class="meta">
+      <span class="meta-date">${esc(g.date)}</span>
+      ${g.location ? `<span class="meta-loc">${esc(g.location)}</span>` : ""}
+    </div>`;
+  const mid = ro
+    ? `<div class="mid">${meta}</div>`
+    : `<div class="mid">
+         <div class="label">Quarter</div>
+         <div class="qbtns">${qs.map(n => `<button data-q="${n}" class="${n === q ? "active" : ""}">Q${n}</button>`).join("")}</div>
+         ${meta}
+       </div>`;
 
   return `<div class="panel">
     <div class="scoreboard">
       <div class="team-score home">
-        <div class="name">${esc(CONFIG.teamName)}</div>
+        <div class="name" title="${esc(CONFIG.teamName)}">${esc(CONFIG.teamName)}</div>
         <div class="pts">${h.pts}</div>
         <div class="sub">${subLine("home", h, hq)}${bonus(oq.foul)}</div>
       </div>
-      <div class="quarter-picker">${middle}</div>
+      ${mid}
       <div class="team-score opp">
-        <div class="name">${esc(g.opponent)}</div>
+        <div class="name" title="${esc(g.opponent)}">${esc(g.opponent)}</div>
         <div class="pts">${o.pts}</div>
         <div class="sub">${subLine("opp", o, oq)}${bonus(hq.foul)}</div>
       </div>
     </div>
-    <table class="qtable">
-      <thead><tr><th class="left">Team</th>
-        ${qs.map(n => `<th class="${cur(n)}">Q${n}</th>`).join("")}
-        <th>PTS</th><th>REB</th><th>STL</th><th>FOULS</th></tr></thead>
-      <tbody>
-        ${["home", "opp"].map(t => {
-          const tot = teamStats(g, t);
-          return `<tr><td class="left">${esc(t === "home" ? CONFIG.teamName : g.opponent)}</td>
-            ${qs.map(n => `<td class="${cur(n)}">${teamStats(g, t, n).pts}</td>`).join("")}
-            <td class="stat">${tot.pts}</td>
-            <td class="${tracks(t, "reb") ? "" : "na"}">${statOrDash(t, "reb", tot.reb)}</td>
-            <td class="${tracks(t, "stl") ? "" : "na"}">${statOrDash(t, "stl", tot.stl)}</td>
-            <td>${tot.foul}</td></tr>`;
-        }).join("")}
-      </tbody>
-    </table>
+    <div class="table-scroll qwrap">
+      <table class="qtable">
+        <thead><tr><th class="left">Team</th>
+          ${qs.map(n => `<th class="${cur(n)}">Q${n}</th>`).join("")}
+          <th>PTS</th><th>REB</th><th>STL</th><th>FOULS</th></tr></thead>
+        <tbody>
+          ${["home", "opp"].map(t => {
+            const tot = teamStats(g, t);
+            return `<tr><td class="left">${esc(t === "home" ? CONFIG.teamName : g.opponent)}</td>
+              ${qs.map(n => `<td class="${cur(n)}">${teamStats(g, t, n).pts}</td>`).join("")}
+              <td class="stat">${tot.pts}</td>
+              <td class="${tracks(t, "reb") ? "" : "na"}">${statOrDash(t, "reb", tot.reb)}</td>
+              <td class="${tracks(t, "stl") ? "" : "na"}">${statOrDash(t, "stl", tot.stl)}</td>
+              <td>${tot.foul}</td></tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
   </div>`;
 }
 
@@ -631,16 +659,18 @@ function renderTeam(g, team, ro) {
 
   return `<div class="panel ${team}">
     <h2><span class="dot"></span>${esc(title)}</h2>
-    <table>
-      <thead><tr><th class="left">Player</th><th>PTS</th><th>1/2/3</th>
-        ${showReb ? "<th>REB</th>" : ""}${showStl ? "<th>STL</th>" : ""}<th>PF</th>${ro ? "" : "<th></th>"}</tr></thead>
-      <tbody>${rows}${emptyRow}
-        <tr class="totals"><td class="left">Totals</td><td>${tot.pts}</td>
-          <td>${tot.p1}/${tot.p2}/${tot.p3}</td>
-          ${showReb ? `<td>${tot.reb}</td>` : ""}${showStl ? `<td>${tot.stl}</td>` : ""}
-          <td>${tot.foul}</td>${ro ? "" : "<td></td>"}</tr>
-      </tbody>
-    </table>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th class="left">Player</th><th>PTS</th><th>1/2/3</th>
+          ${showReb ? "<th>REB</th>" : ""}${showStl ? "<th>STL</th>" : ""}<th>PF</th>${ro ? "" : "<th></th>"}</tr></thead>
+        <tbody>${rows}${emptyRow}
+          <tr class="totals"><td class="left">Totals</td><td>${tot.pts}</td>
+            <td>${tot.p1}/${tot.p2}/${tot.p3}</td>
+            ${showReb ? `<td>${tot.reb}</td>` : ""}${showStl ? `<td>${tot.stl}</td>` : ""}
+            <td>${tot.foul}</td>${ro ? "" : "<td></td>"}</tr>
+        </tbody>
+      </table>
+    </div>
     ${addOpp}
   </div>`;
 }
@@ -781,7 +811,7 @@ $("#fileImport").addEventListener("change", async e => {
 });
 
 /* =========================================================
-   PUBLIC VIEWER — loads published data/stats.json
+   PUBLIC VIEWER
    ========================================================= */
 function publicPayload() {
   return {
@@ -798,7 +828,7 @@ async function loadPublished() {
   const t = Date.now();
   const urls = [`${CONFIG.dataPath}?t=${t}`];
   const r = detectRepo();
-  if (r) urls.push(`https://raw.githubusercontent.com/${r.owner}/${r.repo}/${(ghConfig().branch)}/${CONFIG.dataPath}?t=${t}`);
+  if (r) urls.push(`https://raw.githubusercontent.com/${r.owner}/${r.repo}/${ghConfig().branch}/${CONFIG.dataPath}?t=${t}`);
   const results = await Promise.allSettled(urls.map(u =>
     fetch(u, { cache: "no-store" }).then(res => res.ok ? res.json() : Promise.reject(new Error(String(res.status))))));
   const ok = results
@@ -826,7 +856,6 @@ async function refreshViewer() {
     return;
   }
 
-  // Nothing published (or opened locally): fall back to this device's own data if present
   if (state.games.length) {
     pub = publicPayload();
     viewerSource = "local";
@@ -841,7 +870,7 @@ async function refreshViewer() {
 }
 
 /* =========================================================
-   GITHUB SYNC (admin) — writes data/stats.json via Contents API
+   GITHUB SYNC (admin)
    ========================================================= */
 const GH_CONFIG_KEY = "ghConfig";
 const GH_TOKEN_KEY = "ghToken";
@@ -858,11 +887,11 @@ function ghConfig() {
 }
 const ghToken = () => localStorage.getItem(GH_TOKEN_KEY);
 const ghReady = () => { const c = ghConfig(); return !!(ghToken() && c.owner && c.repo); };
-const ghApiUrl = () => {
+const ghRepoUrl = () => {
   const c = ghConfig();
-  const path = CONFIG.dataPath.split("/").map(encodeURIComponent).join("/");
-  return `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${path}`;
+  return `https://api.github.com/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}`;
 };
+const ghApiUrl = () => `${ghRepoUrl()}/contents/${CONFIG.dataPath.split("/").map(encodeURIComponent).join("/")}`;
 const ghHeaders = () => ({
   "Authorization": `Bearer ${ghToken()}`,
   "Accept": "application/vnd.github+json",
@@ -890,14 +919,34 @@ function setSyncStatus(text, color = "var(--muted)") {
   el.style.color = color;
 }
 
+async function ghError(res, action) {
+  const body = await res.json().catch(() => ({}));
+  const msg = body.message || res.statusText || "Unknown error";
+  const hints = {
+    401: "token expired or deleted — create a new one",
+    403: /rate limit/i.test(msg) ? "rate limited — wait a few minutes"
+         : "token needs Contents: Read and write for this repo (or org approval)",
+    404: "repo, branch, or token access is wrong — check 🔑 GitHub settings",
+    409: "file changed elsewhere or branch protection blocked the commit",
+    422: /branch/i.test(msg) ? "branch not found — check the Branch setting" : "GitHub rejected the update",
+    429: "rate limited — wait a few minutes"
+  };
+  return new Error(`${action} failed (${res.status}): ${hints[res.status] || msg}`);
+}
+
+async function ghVerifyTarget() {
+  const res = await fetch(`${ghRepoUrl()}/branches/${encodeURIComponent(ghConfig().branch)}`,
+    { headers: ghHeaders(), cache: "no-store" });
+  if (!res.ok) throw await ghError(res, "Connect");
+}
+
 async function ghFetchRemote() {
   const c = ghConfig();
   const res = await fetch(`${ghApiUrl()}?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}`, {
     headers: ghHeaders(), cache: "no-store"
   });
-  if (res.status === 404) { ghSha = null; return null; }   // file not created yet — first publish creates it
-  if (res.status === 401 || res.status === 403) throw new Error("Token invalid, expired, or lacks repository access");
-  if (!res.ok) throw new Error(`GitHub read failed (${res.status})`);
+  if (res.status === 404) { ghSha = null; return null; }
+  if (!res.ok) throw await ghError(res, "Read");
   const file = await res.json();
   ghSha = file.sha;
   try { return JSON.parse(b64decode(file.content)); }
@@ -924,14 +973,12 @@ async function ghPublish(retry = true) {
       publishing = false;
       return ghPublish(false);
     }
-    if (res.status === 401 || res.status === 403) throw new Error("Token invalid, expired, or lacks Contents: write");
-    if (res.status === 404) throw new Error("Repository or branch not found — check GitHub settings");
-    if (!res.ok) throw new Error(`GitHub write failed (${res.status})`);
+    if (!res.ok) throw await ghError(res, "Publish");
     ghSha = (await res.json()).content.sha;
     dirty = false;
     setSyncStatus(`Published ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`, "var(--good)");
   } catch (err) {
-    setSyncStatus("Publish failed", "var(--bad)");
+    setSyncStatus(err.message, "var(--bad)");
     toast(err.message);
   } finally {
     publishing = false;
@@ -972,6 +1019,7 @@ async function ghConnect() {
   if (!ghReady()) { setSyncStatus("Not connected"); return toast("Owner, repo, and token are required"); }
   setSyncStatus("Connecting…", "var(--warn)");
   try {
+    await ghVerifyTarget();
     const remote = await ghFetchRemote();
     setSyncStatus("Connected", "var(--good)");
     toast(`Connected to ${cfg.owner}/${cfg.repo}`);
@@ -986,7 +1034,7 @@ async function ghConnect() {
       schedulePublish();
     }
   } catch (err) {
-    setSyncStatus("Connection failed", "var(--bad)");
+    setSyncStatus(err.message, "var(--bad)");
     toast(err.message);
   }
 }
