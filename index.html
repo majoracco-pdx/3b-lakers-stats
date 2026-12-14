@@ -555,7 +555,7 @@ function renderScoreboard(g, ro) {
   const q = state.quarter;
   const hq = teamStats(g, "home", q);
   const oq = teamStats(g, "opp", q);
-  /* const bonus = f => !ro && f >= CONFIG.teamBonusFouls ? ` <span class="bonus">BONUS</span>` : ""; */
+  const bonus = f => !ro && f >= CONFIG.teamBonusFouls ? ` <span class="bonus">BONUS</span>` : "";
   const qs = Array.from({ length: CONFIG.quarters }, (_, i) => i + 1);
   const cur = n => !ro && n === q ? "cur" : "";
 
