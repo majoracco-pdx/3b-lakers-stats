@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T20:06:18.994Z",
+  "updatedAt": "2026-12-19T20:07:20.711Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -986,6 +986,15 @@
           "value": 2,
           "q": 1,
           "ts": 1797710607074
+        },
+        {
+          "id": "mxuuluucwg0nf",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797710820708
         }
       ]
     }
