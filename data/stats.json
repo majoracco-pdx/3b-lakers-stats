@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T20:31:11.187Z",
+  "updatedAt": "2026-12-19T20:31:38.052Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -989,15 +989,6 @@
           "ts": 1797711160434
         },
         {
-          "id": "mxuvgfncw45dz",
-          "team": "home",
-          "player": "Riku Nakamura",
-          "type": "reb",
-          "value": 1,
-          "q": 1,
-          "ts": 1797712247352
-        },
-        {
           "id": "mxuvgiltrns95",
           "team": "home",
           "player": "Max Winn",
@@ -1005,6 +996,15 @@
           "value": 2,
           "q": 1,
           "ts": 1797712251185
+        },
+        {
+          "id": "mxuvh3c2xc5zq",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797712278050
         }
       ]
     }
