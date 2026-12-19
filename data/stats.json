@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T18:54:49.686Z",
+  "updatedAt": "2026-12-19T18:55:57.714Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -766,6 +766,15 @@
           "value": 1,
           "q": 1,
           "ts": 1797706469684
+        },
+        {
+          "id": "mxus2228hq2gw",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706537712
         }
       ]
     }
