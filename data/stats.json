@@ -29,13 +29,13 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T20:28:40.100Z",
+  "updatedAt": "2026-12-19T20:29:31.800Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
       "date": "2026-12-12",
       "opponent": "3B WLYBA Cobb",
-      "location": "Athey Creek Middle School",
+      "location": "Athey Creek MS",
       "oppRoster": [
         "#0",
         "#52",
@@ -543,12 +543,470 @@
       ]
     },
     {
-      "id": "mxuvda0yyufuo",
+      "id": "mxtt7j90x8f2h",
       "date": "2026-12-19",
       "opponent": "3B LPYB Preece",
-      "location": "Lakeridge Middle School",
-      "oppRoster": [],
-      "events": []
+      "location": "Lakeridge MS",
+      "oppRoster": [
+        "#22",
+        "#35",
+        "#31",
+        "#14",
+        "#5",
+        "#?"
+      ],
+      "events": [
+        {
+          "id": "mxuqtnf65wosw",
+          "team": "home",
+          "player": "Andy Haynes",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797704465874
+        },
+        {
+          "id": "mxuqtr8xzfvm6",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797704470833
+        },
+        {
+          "id": "mxuqx9o7t5fo8",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797704634679
+        },
+        {
+          "id": "mxuqy3p6pgbbt",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797704673594
+        },
+        {
+          "id": "mxur9qb27ob2x",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705216111
+        },
+        {
+          "id": "mxur9sezezvly",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705218843
+        },
+        {
+          "id": "mxura2btyaib1",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705231689
+        },
+        {
+          "id": "mxura7p2gff6s",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705238646
+        },
+        {
+          "id": "mxura9dnmj282",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705240827
+        },
+        {
+          "id": "mxuraeiznvdu6",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705247499
+        },
+        {
+          "id": "mxurcq0xfgn1o",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797705355713
+        },
+        {
+          "id": "mxurd3bzpuoe3",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797705372959
+        },
+        {
+          "id": "mxurdvfafjo1c",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705409366
+        },
+        {
+          "id": "mxuretiu822wg",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 3,
+          "q": 1,
+          "ts": 1797705453558
+        },
+        {
+          "id": "mxurihbs26p8a",
+          "team": "home",
+          "player": "Calvin Ing",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705624376
+        },
+        {
+          "id": "mxurikjwkcgse",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "foul",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705628556
+        },
+        {
+          "id": "mxurklw5ft9q7",
+          "team": "home",
+          "player": "Andy Haynes",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705723605
+        },
+        {
+          "id": "mxurmjm9h7id8",
+          "team": "home",
+          "player": "Harrison Deeder",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705813969
+        },
+        {
+          "id": "mxurux3yk1kca",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706204702
+        },
+        {
+          "id": "mxurx85djihzf",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706312321
+        },
+        {
+          "id": "mxurxa1n7lr6v",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797706314779
+        },
+        {
+          "id": "mxurxqxalb5jg",
+          "team": "home",
+          "player": "Harrison Deeder",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706336654
+        },
+        {
+          "id": "mxurz4fyyoqzs",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706400830
+        },
+        {
+          "id": "mxus0lkk82gmx",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706469684
+        },
+        {
+          "id": "mxus2228hq2gw",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706537712
+        },
+        {
+          "id": "mxus3pl9fjfbu",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706614861
+        },
+        {
+          "id": "mxus5iq61b3zk",
+          "team": "home",
+          "player": "Blake Crosby",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706699278
+        },
+        {
+          "id": "mxus64l5639i3",
+          "team": "home",
+          "player": "Andy Haynes",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706727609
+        },
+        {
+          "id": "mxus9kydlihmx",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706888789
+        },
+        {
+          "id": "mxusado8tf3zj",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706926008
+        },
+        {
+          "id": "mxusceqhcwbrs",
+          "team": "home",
+          "player": "Blake Crosby",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707020697
+        },
+        {
+          "id": "mxusfjvviltq8",
+          "team": "home",
+          "player": "Brody Shroyer",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707167339
+        },
+        {
+          "id": "mxush2hgpjelb",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707238100
+        },
+        {
+          "id": "mxushu51y86mt",
+          "team": "home",
+          "player": "Calvin Hoarfrost",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707273941
+        },
+        {
+          "id": "mxusiubv8dwqa",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797707320843
+        },
+        {
+          "id": "mxusiwjmq9hvq",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707323714
+        },
+        {
+          "id": "mxusj8r5h8n3e",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707339537
+        },
+        {
+          "id": "mxusly15fm741",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "pts",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707465609
+        },
+        {
+          "id": "mxusm5usxppv6",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "pts",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707475748
+        },
+        {
+          "id": "mxusnjnv8fxgr",
+          "team": "home",
+          "player": "Harrison Deeder",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707540299
+        },
+        {
+          "id": "mxusnxpbj34gk",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707558495
+        },
+        {
+          "id": "mxuuej0elpgw8",
+          "team": "opp",
+          "player": "#22",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797710478783
+        },
+        {
+          "id": "mxuuexfsjqxcd",
+          "team": "opp",
+          "player": "#35",
+          "type": "foul",
+          "value": 1,
+          "q": 1,
+          "ts": 1797710497480
+        },
+        {
+          "id": "mxuug00ep0mye",
+          "team": "opp",
+          "player": "#31",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797710547470
+        },
+        {
+          "id": "mxuug2zk4zn14",
+          "team": "opp",
+          "player": "#14",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797710551328
+        },
+        {
+          "id": "mxuug6hnvlf8e",
+          "team": "opp",
+          "player": "#5",
+          "type": "foul",
+          "value": 1,
+          "q": 1,
+          "ts": 1797710555867
+        },
+        {
+          "id": "mxuug82i9y4xk",
+          "team": "opp",
+          "player": "#5",
+          "type": "foul",
+          "value": 1,
+          "q": 1,
+          "ts": 1797710557914
+        },
+        {
+          "id": "mxuuha02hcd0c",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797710607074
+        },
+        {
+          "id": "mxuuluucwg0nf",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797710820708
+        },
+        {
+          "id": "mxuut4z40gimr",
+          "team": "opp",
+          "player": "#?",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797711160434
+        }
+      ]
     }
   ]
 }
