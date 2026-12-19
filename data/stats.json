@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T19:13:00.917Z",
+  "updatedAt": "2026-12-19T20:02:57.918Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -548,7 +548,11 @@
       "opponent": "3B LPYB Preece",
       "location": "Lakeridge MS",
       "oppRoster": [
-        "#22"
+        "#22",
+        "#35",
+        "#31",
+        "#14",
+        "#5"
       ],
       "events": [
         {
@@ -928,6 +932,60 @@
           "value": 2,
           "q": 1,
           "ts": 1797707560916
+        },
+        {
+          "id": "mxuuej0elpgw8",
+          "team": "opp",
+          "player": "#22",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797710478783
+        },
+        {
+          "id": "mxuuexfsjqxcd",
+          "team": "opp",
+          "player": "#35",
+          "type": "foul",
+          "value": 1,
+          "q": 1,
+          "ts": 1797710497480
+        },
+        {
+          "id": "mxuug00ep0mye",
+          "team": "opp",
+          "player": "#31",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797710547470
+        },
+        {
+          "id": "mxuug2zk4zn14",
+          "team": "opp",
+          "player": "#14",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797710551328
+        },
+        {
+          "id": "mxuug6hnvlf8e",
+          "team": "opp",
+          "player": "#5",
+          "type": "foul",
+          "value": 1,
+          "q": 1,
+          "ts": 1797710555867
+        },
+        {
+          "id": "mxuug82i9y4xk",
+          "team": "opp",
+          "player": "#5",
+          "type": "foul",
+          "value": 1,
+          "q": 1,
+          "ts": 1797710557914
         }
       ]
     }
