@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T19:01:48.792Z",
+  "updatedAt": "2026-12-19T19:04:00.700Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -811,6 +811,24 @@
           "value": 1,
           "q": 1,
           "ts": 1797706888789
+        },
+        {
+          "id": "mxusado8tf3zj",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706926008
+        },
+        {
+          "id": "mxusceqhcwbrs",
+          "team": "home",
+          "player": "Blake Crosby",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707020697
         }
       ]
     }
