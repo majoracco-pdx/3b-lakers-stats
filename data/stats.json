@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T18:52:14.781Z",
+  "updatedAt": "2026-12-19T18:52:36.656Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -739,6 +739,15 @@
           "value": 2,
           "q": 1,
           "ts": 1797706314779
+        },
+        {
+          "id": "mxurxqxalb5jg",
+          "team": "home",
+          "player": "Harrison Deeder",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706336654
         }
       ]
     }
