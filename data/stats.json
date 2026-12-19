@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T18:37:09.368Z",
+  "updatedAt": "2026-12-19T18:40:48.559Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -667,6 +667,33 @@
           "value": 1,
           "q": 1,
           "ts": 1797705409366
+        },
+        {
+          "id": "mxuretiu822wg",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 3,
+          "q": 1,
+          "ts": 1797705453558
+        },
+        {
+          "id": "mxurihbs26p8a",
+          "team": "home",
+          "player": "Calvin Ing",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705624376
+        },
+        {
+          "id": "mxurikjwkcgse",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "foul",
+          "value": 1,
+          "q": 1,
+          "ts": 1797705628556
         }
       ]
     }
