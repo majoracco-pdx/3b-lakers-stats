@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T20:31:38.052Z",
+  "updatedAt": "2026-12-19T20:32:35.489Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -899,24 +899,6 @@
           "ts": 1797707475748
         },
         {
-          "id": "mxusnjnv8fxgr",
-          "team": "home",
-          "player": "Harrison Deeder",
-          "type": "stl",
-          "value": 1,
-          "q": 1,
-          "ts": 1797707540299
-        },
-        {
-          "id": "mxusnxpbj34gk",
-          "team": "home",
-          "player": "Leo Jamerson",
-          "type": "reb",
-          "value": 1,
-          "q": 1,
-          "ts": 1797707558495
-        },
-        {
           "id": "mxuuej0elpgw8",
           "team": "opp",
           "player": "#22",
@@ -1005,6 +987,24 @@
           "value": 1,
           "q": 1,
           "ts": 1797712278050
+        },
+        {
+          "id": "mxuvi9yn9t105",
+          "team": "home",
+          "player": "Harrison Deeder",
+          "type": "stl",
+          "value": 1,
+          "q": 1,
+          "ts": 1797712333295
+        },
+        {
+          "id": "mxuvibnj5sfiw",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797712335487
         }
       ]
     }
