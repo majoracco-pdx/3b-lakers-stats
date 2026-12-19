@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T19:08:13.943Z",
+  "updatedAt": "2026-12-19T19:09:19.539Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -856,6 +856,33 @@
           "value": 1,
           "q": 1,
           "ts": 1797707273941
+        },
+        {
+          "id": "mxusiubv8dwqa",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797707320843
+        },
+        {
+          "id": "mxusiwjmq9hvq",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707323714
+        },
+        {
+          "id": "mxusj8r5h8n3e",
+          "team": "home",
+          "player": "Leo Jamerson",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797707339537
         }
       ]
     }
