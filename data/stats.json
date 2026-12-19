@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T02:40:58.687Z",
+  "updatedAt": "2026-12-19T18:21:30.838Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -548,7 +548,26 @@
       "opponent": "3B LPYB Preece",
       "location": "Lakeridge MS",
       "oppRoster": [],
-      "events": []
+      "events": [
+        {
+          "id": "mxuqtnf65wosw",
+          "team": "home",
+          "player": "Andy Haynes",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797704465874
+        },
+        {
+          "id": "mxuqtr8xzfvm6",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797704470833
+        }
+      ]
     }
   ]
 }
