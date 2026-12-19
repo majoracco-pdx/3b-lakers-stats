@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T18:23:21.704Z",
+  "updatedAt": "2026-12-19T18:24:14.681Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -568,6 +568,15 @@
           "value": 2,
           "q": 1,
           "ts": 1797704470833
+        },
+        {
+          "id": "mxuqx9o7t5fo8",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797704634679
         }
       ]
     }
