@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T20:29:31.800Z",
+  "updatedAt": "2026-12-19T20:31:11.187Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -872,15 +872,6 @@
           "ts": 1797707320843
         },
         {
-          "id": "mxusiwjmq9hvq",
-          "team": "home",
-          "player": "Riku Nakamura",
-          "type": "reb",
-          "value": 1,
-          "q": 1,
-          "ts": 1797707323714
-        },
-        {
           "id": "mxusj8r5h8n3e",
           "team": "home",
           "player": "Leo Jamerson",
@@ -980,15 +971,6 @@
           "ts": 1797710557914
         },
         {
-          "id": "mxuuha02hcd0c",
-          "team": "home",
-          "player": "Max Winn",
-          "type": "pts",
-          "value": 2,
-          "q": 1,
-          "ts": 1797710607074
-        },
-        {
           "id": "mxuuluucwg0nf",
           "team": "home",
           "player": "Leo Jamerson",
@@ -1005,6 +987,24 @@
           "value": 2,
           "q": 1,
           "ts": 1797711160434
+        },
+        {
+          "id": "mxuvgfncw45dz",
+          "team": "home",
+          "player": "Riku Nakamura",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797712247352
+        },
+        {
+          "id": "mxuvgiltrns95",
+          "team": "home",
+          "player": "Max Winn",
+          "type": "pts",
+          "value": 2,
+          "q": 1,
+          "ts": 1797712251185
         }
       ]
     }
