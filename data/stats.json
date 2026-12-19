@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T18:57:14.863Z",
+  "updatedAt": "2026-12-19T18:58:39.280Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -784,6 +784,15 @@
           "value": 1,
           "q": 1,
           "ts": 1797706614861
+        },
+        {
+          "id": "mxus5iq61b3zk",
+          "team": "home",
+          "player": "Blake Crosby",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706699278
         }
       ]
     }
