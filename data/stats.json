@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T02:40:26.715Z",
+  "updatedAt": "2026-12-19T02:40:58.687Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -545,7 +545,7 @@
     {
       "id": "mxtt7j90x8f2h",
       "date": "2026-12-19",
-      "opponent": "LPYB Preece",
+      "opponent": "3B LPYB Preece",
       "location": "Lakeridge MS",
       "oppRoster": [],
       "events": []
