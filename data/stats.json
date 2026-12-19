@@ -29,7 +29,7 @@
       "foul"
     ]
   },
-  "updatedAt": "2026-12-19T18:58:39.280Z",
+  "updatedAt": "2026-12-19T18:59:07.611Z",
   "games": [
     {
       "id": "mxm1h3l5ee5z0",
@@ -793,6 +793,15 @@
           "value": 1,
           "q": 1,
           "ts": 1797706699278
+        },
+        {
+          "id": "mxus64l5639i3",
+          "team": "home",
+          "player": "Andy Haynes",
+          "type": "reb",
+          "value": 1,
+          "q": 1,
+          "ts": 1797706727609
         }
       ]
     }
